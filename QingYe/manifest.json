@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "青页翻译",
+  "version": "1.1.1",
+  "description": "自动识别网页语言，用你指定的兼容大模型翻译为简体中文。支持按域名和路径后缀自动翻译、恢复原文和按网站暂停。",
+  "minimum_chrome_version": "110",
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "青页翻译",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; connect-src https: http:"
+  }
+}

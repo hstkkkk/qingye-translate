@@ -1,0 +1,47 @@
+# Only project files belong here. Local releases, screenshots, test runs
+# and Chrome profiles are kept out even when staging an entire directory.
+/*
+!/.gitignore
+!/README.md
+!/package.json
+!/package-lock.json
+!/QingYe/
+/QingYe/*
+!/QingYe/README.md
+!/QingYe/manifest.json
+!/QingYe/api.js
+!/QingYe/background.js
+!/QingYe/content.js
+!/QingYe/scope.js
+!/QingYe/common.css
+!/QingYe/options.css
+!/QingYe/options.html
+!/QingYe/options.js
+!/QingYe/popup.css
+!/QingYe/popup.html
+!/QingYe/popup.js
+!/QingYe/icons/
+/QingYe/icons/*
+!/QingYe/icons/*.svg
+!/QingYe/icons/*.png
+!/tests/
+/tests/*
+!/tests/*.test.cjs
+!/tests/*.test.mjs
+!/tests/e2e.mjs
+!/tests/ui.mjs
+
+# Never include local credentials or configuration.
+.env
+.env.*
+*.local.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+credentials.*
+*.crx
+*.zip
+.DS_Store
+node_modules/

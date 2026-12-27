@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>翻译设置 · 青页翻译</title>
+  <link rel="icon" href="icons/48.png">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <header class="row">
+    <div class="brand"><img src="icons/logo.svg" alt="">青页翻译</div>
+    <button class="link-btn" id="help"><svg><use href="icons/ui.svg#book"/></svg>使用说明</button>
+  </header>
+  <main>
+    <div class="hero">
+      <h1>翻译设置</h1>
+      <p>自动识别网页语言，翻译为简体中文。</p>
+    </div>
+    <form id="settings" autocomplete="off" novalidate>
+      <fieldset id="fields" disabled>
+        <div class="row">
+          <h2>模型服务</h2>
+          <span id="badge">尚未配置</span>
+        </div>
+        <p class="muted" id="intro">请使用兼容 OpenAI Chat Completions 的接口。</p>
+        <div class="field">
+          <label for="url">Base URL</label>
+          <div class="input">
+            <svg><use href="icons/ui.svg#link"/></svg>
+            <input type="url" id="url" placeholder="https://api.example.com/v1" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="endpoint">
+          </div>
+          <p class="muted note" id="endpoint">填写服务商提供的接口地址，或本机模型的地址。</p>
+        </div>
+        <div class="field">
+          <label for="key">API Key</label>
+          <div class="input">
+            <svg><use href="icons/ui.svg#key"/></svg>
+            <input type="password" id="key" placeholder="输入 API Key，本机服务可留空" autocomplete="new-password" autocapitalize="none" spellcheck="false" aria-describedby="keyNote">
+            <button class="icon-btn" id="reveal" type="button" aria-label="显示输入的密钥" title="显示输入的密钥"><svg><use href="icons/ui.svg#eye"/></svg></button>
+          </div>
+          <p class="muted note" id="keyNote" hidden></p>
+        </div>
+        <div class="field">
+          <label for="model">模型名称 <span class="alias">Model ID</span></label>
+          <div class="input">
+            <svg><use href="icons/ui.svg#box"/></svg>
+            <input type="text" id="model" placeholder="输入服务商提供的模型 ID" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+          </div>
+        </div>
+        <label class="row pref" for="auto">
+          <span><strong>自动翻译网页</strong>
+          <span class="muted">翻译时会将网页文字发送至所填接口，可能产生费用。</span></span>
+          <input type="checkbox" id="auto" class="switch" role="switch" checked>
+        </label>
+        <div class="row range">
+          <label for="scope">自动翻译范围</label>
+          <select id="scope">
+            <option value="all">所有网站</option>
+            <option value="suffix">仅匹配后缀的网页</option>
+          </select>
+        </div>
+        <div id="rules" hidden>
+          <div class="rule-grid">
+            <div>
+              <label for="domains">域名后缀</label>
+              <div class="input"><input id="domains" type="text" spellcheck="false" placeholder=".jp, example.com" aria-describedby="domainHint"></div>
+              <p id="domainHint" class="muted note">包含该域名和它的子域名</p>
+            </div>
+            <div>
+              <label for="paths">路径后缀</label>
+              <div class="input"><input id="paths" type="text" spellcheck="false" placeholder=".html, .php, /news/" aria-describedby="pathHint"></div>
+              <p id="pathHint" class="muted note">忽略大小写、问号参数和 # 片段</p>
+            </div>
+          </div>
+          <div id="combination" class="row" hidden>
+            <label for="matchMode">两栏都填写时</label>
+            <select id="matchMode">
+              <option value="any">满足任一条件</option>
+              <option value="all">同时满足两个条件</option>
+            </select>
+          </div>
+          <p class="muted note" id="ruleHint" role="status"></p>
+          <details id="check">
+            <summary>检查网址是否匹配</summary>
+            <div class="input"><input id="probe" type="text" aria-label="输入要检查的网址" placeholder="https://shop.example.com/item.html" spellcheck="false" autocomplete="off"></div>
+            <p class="muted note" id="verdict" role="status"></p>
+          </details>
+        </div>
+        <p id="status" role="status" hidden></p>
+        <div class="row actions">
+          <button type="button" class="btn secondary" id="test"><svg><use href="icons/ui.svg#plug"/></svg><span>测试连接</span></button>
+          <button type="submit" class="btn" id="save">保存设置</button>
+        </div>
+      </fieldset>
+    </form>
+    <div class="foot row">
+      <p><svg><use href="icons/ui.svg#shield"/></svg>密钥保存在本机浏览器中，仅随请求发送到指定接口。</p>
+      <button class="link-btn" id="clear" hidden>清除配置</button>
+    </div>
+    <section id="exclusions" hidden>
+      <h2>已暂停自动翻译的网站</h2>
+      <div id="sites"></div>
+    </section>
+  </main>
+  <dialog id="guide">
+    <div class="row">
+      <h2>使用说明</h2>
+      <button class="icon-btn" aria-label="关闭"><svg><use href="icons/ui.svg#close"/></svg></button>
+    </div>
+    <h3>1. 连接翻译服务</h3>
+    <p>填写 Base URL、API Key 和模型 ID。使用支持 Chat Completions 的服务，模型需能按提示输出 JSON 数组。点击「测试连接」会用一句英文发起真实请求。</p>
+    <p>例如，<code>https://api.example.com/v1</code> 会使用 <code>/v1/chat/completions</code>。可直接填写完整接口地址。远程接口需使用 HTTPS，本机模型可使用 <code>http://localhost:11434/v1</code> 等地址。</p>
+    <h3>2. 翻译网页</h3>
+    <p>保存后打开或刷新普通网页。开启自动翻译时，扩展会跳过已识别为简体中文的页面，滚动时继续翻译。点击工具栏中的「青页翻译」可手动翻译、查看原文或暂停本网站的自动翻译。</p>
+    <h3>3. 按后缀自动翻译</h3>
+    <p>把「自动翻译范围」改为「仅匹配后缀的网页」。每栏可填写多个后缀，以空格或逗号分隔。只填 <code>.jp</code> 可匹配日本域名，只填 <code>.html</code> 可匹配以该后缀结尾的网页路径。</p>
+    <p>两栏都填时，选「满足任一条件」可匹配任意一栏，选「同时满足两个条件」则要求域名、路径各匹配一项。已暂停的网站优先，未匹配的网页仍可手动翻译。</p>
+    <h3>4. 保护隐私</h3>
+    <p>网页文字可能包含私人信息。浏览敏感内容前请关闭自动翻译，或提前将该网站设为例外。密钥保存在本机扩展存储中，未额外加密。更换接口地址后需重新填写密钥。</p>
+    <p>商品列表和筛选表单中的普通文字可翻译。输入值、可编辑区域和带有密码等敏感字段的表单会跳过。部分小型图片按钮使用网站提供的文字说明，不上传图片。</p>
+    <p>Chrome 内部页面、扩展商店、PDF、图片中的文字和嵌入的框架不在支持范围内。</p>
+  </dialog>
+  <dialog id="confirm">
+    <h2>清除翻译服务配置？</h2>
+    <p>将从本机移除 Base URL、API Key 和模型名称，并恢复已翻译的页面。保留网站例外列表。</p>
+    <div class="row">
+      <button class="btn secondary" id="back">取消</button>
+      <button class="btn" id="remove">确认清除</button>
+    </div>
+  </dialog>
+</body>
+</html>

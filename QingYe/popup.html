@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>青页翻译</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header class="row">
+    <div class="brand"><img src="icons/logo.svg" alt="">青页翻译</div>
+    <button class="icon-btn" id="settings" title="翻译设置" aria-label="翻译设置"><svg><use href="icons/ui.svg#settings"/></svg></button>
+  </header>
+  <main>
+    <div id="welcome" hidden>
+      <div class="art"></div>
+      <h1>用自己的模型翻译网页</h1>
+      <p>连接翻译服务后，即可自动识别网页语言，<br>将外语内容翻译成简体中文。</p>
+      <button class="btn" id="setup">设置翻译服务<svg><use href="icons/ui.svg#arrow"/></svg></button>
+    </div>
+    <div id="controls" hidden>
+      <div class="languages">
+        <div><span>自动识别</span><strong id="language">原文</strong></div>
+        <svg><use href="icons/ui.svg#arrow"/></svg>
+        <div><span>译为</span><strong>简体中文</strong></div>
+      </div>
+      <div class="row info">
+        <div id="state" role="status"><i></i><span id="stateText">正在识别…</span></div>
+        <span id="model"></span>
+      </div>
+      <p id="detail" class="error" hidden></p>
+      <div class="row actions">
+        <button class="btn secondary" id="restore" hidden>恢复原文</button>
+        <button class="btn" id="main"><svg><use href="icons/ui.svg#translate"/></svg><span>翻译此页</span></button>
+      </div>
+      <div class="prefs">
+        <label class="row" for="auto">
+          <span>自动翻译网页<span class="muted" id="rangeNote" hidden></span></span>
+          <input class="switch" id="auto" type="checkbox" role="switch">
+        </label>
+        <label class="row" for="block" id="site">
+          <span>暂停此网站的自动翻译<span class="muted" id="host"></span></span>
+          <input class="switch" id="block" type="checkbox" role="switch">
+        </label>
+      </div>
+    </div>
+    <p id="notice" role="alert" hidden></p>
+  </main>
+</body>
+</html>

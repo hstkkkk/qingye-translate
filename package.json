@@ -1,0 +1,14 @@
+{
+  "name": "qingye-translate",
+  "version": "1.1.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/api.test.mjs tests/scope.test.mjs tests/page.test.cjs",
+    "test:browser": "node tests/ui.mjs && node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0",
+    "playwright": "1.66.1"
+  }
+}
