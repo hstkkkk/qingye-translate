@@ -1,27 +1,35 @@
 # 青页翻译
 
-用自己选择的大模型，把外语网页翻译成简体中文。支持兼容 OpenAI Chat Completions 的云端服务和本地模型。
+**[⬇ 下载最新版插件（v1.1.1 · ZIP）](https://github.com/hstkkkk/qingye-translate/releases/download/v1.1.1/QingYe-1.1.1.zip)**　·　[查看最新发布说明](https://github.com/hstkkkk/qingye-translate/releases/latest)
+
+用自己选择的大模型，把外语网页翻译成简体中文。适用于 Chrome 110 及以上版本，解压后即可加载，无需编译。
+
+## 安装与首次使用
+
+1. **下载并解压。** 解压 `QingYe-1.1.1.zip`，将 `QingYe` 文件夹放到方便长期保留的位置。安装后请不要移动或删除它。
+2. **打开扩展管理页。** 在 Chrome 地址栏输入 `chrome://extensions/` 并按回车，开启右上角的「开发者模式」。
+3. **加载插件。** 点击「加载已解压的扩展程序」，选择直接包含 `manifest.json` 的 **`QingYe` 文件夹**。
+4. **配置翻译服务。** 选择兼容 OpenAI Chat Completions 的云端或本地服务，在自动打开的设置页填写 Base URL、API Key 和模型名称（Model ID）。点击「测试连接」，成功后点击「保存设置」。
+5. **试译一个网页。** 打开或刷新外语网页，插件默认会自动翻译。也可以点击 Chrome 工具栏中的「青页翻译」，选择「翻译此页」。
+
+> 安装包不含 API Key。请在扩展设置页填写自己的密钥，插件会将其保存在本机 Chrome 的扩展存储中。请勿将密钥写入源码或截图。测试连接和翻译会调用你配置的服务，可能产生费用。该服务会收到待翻译的文字，访问敏感网页前请关闭自动翻译或设置站点例外。
+
+[查看接口配置示例、后缀规则、隐私说明和常见问题](QingYe/README.md)
+
+## 主要功能
 
 - 在浏览器本地识别网页语言，识别过程不消耗模型 Token。
 - 可按域名或路径后缀自动翻译，也可单独暂停某个网站。
 - 优先翻译屏幕附近的文字，滚动和网页内容变化时继续翻译。
 - 在同一页面切换原文和译文时复用已有译文。刷新页面会清空缓存。
 
-## 在 Chrome 中使用
-
-1. 下载并解压仓库，或运行 `git clone https://github.com/hstkkkk/qingye-translate.git`。
-2. 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择仓库中的 **`QingYe/`** 文件夹。无需编译。
-3. 在扩展设置页填写 Base URL、API Key 和模型名称。测试连接并保存后，打开或刷新外语网页。
-
-API Key 只需在扩展设置页填写，保存在 Chrome 的本机扩展存储中。请勿将密钥写入源码、提交到 Git 或放进截图。测试连接和翻译网页会调用所配置的服务，可能产生费用。翻译时，服务会收到待翻译的文字，访问含有隐私信息的网页前请关闭自动翻译或设置站点例外。
-
-[查看详细配置、后缀示例、隐私说明和常见问题](QingYe/README.md)
-
 ## 开发与测试
 
 运行测试需要 Node.js 24.15 或更高的 24.x 版本，或 Node.js 26 及以上。测试使用模拟接口和临时浏览器配置，无需提供真实密钥。
 
 ```sh
+git clone https://github.com/hstkkkk/qingye-translate.git
+cd qingye-translate
 npm ci
 npm test
 ```
